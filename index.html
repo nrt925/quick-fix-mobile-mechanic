@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Fix Mobile Mechanic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #212121;
+            --secondary-color: #FFC107;
+            --text-color: #333;
+            --background-color: #F7F7F7;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: var(--background-color);
+        }
+        .sticky-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 1em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+        .sticky-nav ul {
+            list-style: none;
+            display: flex;
+        }
+        .sticky-nav li {
+            margin-left: 2em;
+        }
+        .sticky-nav a {
+            color: #fff;
+            text-decoration: none;
+        }
+        .hero {
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://picsum.photos/1920/1080');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3em;
+        }
+        .hero .rating {
+            font-size: 1.5em;
+            margin-bottom: 1em;
+        }
+        .hero .cta {
+            background-color: var(--secondary-color);
+            color: #fff;
+            border: none;
+            padding: 1em 2em;
+            font-size: 1em;
+            cursor: pointer;
+            margin: 0 1em;
+        }
+        .section {
+            padding: 5em 2em;
+        }
+        .section h2 {
+            margin-bottom: 1em;
+        }
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            grid-gap: 2em;
+        }
+        .service {
+            background-color: #fff;
+            padding: 2em;
+            border: 1px solid #ddd;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .booking-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-gap: 1em;
+        }
+        .booking-form input, .booking-form select {
+            padding: 1em;
+            border: 1px solid #ccc;
+        }
+        .booking-form button[type="submit"] {
+            grid-column: 1 / 3;
+            background-color: var(--secondary-color);
+            color: #fff;
+            border: none;
+            padding: 1em;
+            font-size: 1em;
+            cursor: pointer;
+        }
+        .contact {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-gap: 2em;
+        }
+        .contact iframe {
+            width: 100%;
+            height: 300px;
+            border: 0;
+        }
+        .whatsapp {
+            position: fixed;
+            bottom: 2em;
+            right: 2em;
+            background-color: #25D366;
+            color: #fff;
+            border-radius: 50%;
+            padding: 1em;
+            text-decoration: none;
+        }
+        .footer {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 1em;
+            text-align: center;
+        }
+        .aos-fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+        .aos-fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+            .booking-form {
+                grid-template-columns: 1fr;
+            }
+            .booking-form button[type="submit"] {
+                grid-column: 1 / 2;
+            }
+            .contact {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="sticky-nav">
+        <span>Quick Fix Mobile Mechanic</span>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#booking">Booking</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    <section class="hero">
+        <div>
+            <h1>Quick Fix Mobile Mechanic</h1>
+            <p class="rating">&#9733;&#9733;&#9733;&#9733;&#9733; (22 reviews)</p>
+            <button class="cta">Get a Quote</button>
+            <button class="cta">Book Now</button>
+        </div>
+    </section>
+    <section id="about" class="section aos-fade-in">
+        <h2>About Us</h2>
+        <p>Quick Fix Mobile Mechanic is a trusted mobile mechanic service in Miami, FL. Our team of experienced mechanics provide top-notch services to get you back on the road quickly.</p>
+    </section>
+    <section id="services" class="section aos-fade-in">
+        <h2>Our Services</h2>
+        <div class="services">
+            <div class="service">
+                <h3>Brake Repair</h3>
+                <p>Our experts will diagnose and repair brake issues to ensure your safety on the road.</p>
+            </div>
+            <div class="service">
+                <h3>Oil Change</h3>
+                <p>Get a quick and affordable oil change to keep your engine running smoothly.</p>
+            </div>
+            <div class="service">
+                <h3>Tire Rotation</h3>
+                <p>Regular tire rotation to ensure even wear and extend the life of your tires.</p>
+            </div>
+            <div class="service">
+                <h3>Battery Replacement</h3>
+                <p>We'll replace your dead battery with a new one to get you back on the road.</p>
+            </div>
+        </div>
+    </section>
+    <section id="booking" class="section aos-fade-in">
+        <h2>Book a Service</h2>
+        <form action="https://formspree.io/f/REPLACE_FORM_ID" method="POST" class="booking-form">
+            <input type="text" name="name" placeholder="Name">
+            <input type="tel" name="phone" placeholder="Phone">
+            <input type="date" name="date">
+            <select name="time">
+                <option value="">Select Time</option>
+                <option value="09:00">09:00</option>
+                <option value="10:00">10:00</option>
+                <option value="11:00">11:00</option>
+            </select>
+            <input type="number" name="guests" placeholder="Number of Vehicles">
+            <button type="submit">Book Now</button>
+        </form>
+    </section>
+    <section id="contact" class="section aos-fade-in">
+        <h2>Get in Touch</h2>
+        <div class="contact">
+            <div>
+                <p>Phone: (786) 280-2546</p>
+                <p>Address: 586 NW 98th St, Miami, FL 33150</p>
+            </div>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3593.445913193634!2d-80.20972568457173!3d25.86493428194167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88d9add611e01d1b%3A0x24d463953a1f5b1!2s586%20NW%2098th%20St%2C%20Miami%2C%20FL%2033150!5e0!3m2!1sen!2sus!4v1643723403121!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+    <a href="https://wa.me/91" class="whatsapp">&#128222;</a>
+    <footer class="footer">
+        &copy; 2023 Quick Fix Mobile Mechanic
+    </footer>
+    <script>
+        const aosElements = document.querySelectorAll('.aos-fade-in');
+        window.addEventListener('scroll', () => {
+            aosElements.forEach((element) => {
+                const rect = element.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    element.classList.add('show');
+                }
+            });
+        });
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
